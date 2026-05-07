@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韋杭老師 — 使用數據分析報告</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;color:#1a1a1a;padding:1.5rem;background:#fff;max-width:1100px;margin:0 auto}
+h1{font-size:20px;font-weight:500;margin-bottom:4px}
+.sub{font-size:13px;color:#666;margin-bottom:1.5rem}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:1.5rem}
+.metric{background:#f5f5f5;border-radius:8px;padding:12px 14px}
+.metric-label{font-size:11px;color:#666;margin-bottom:3px;line-height:1.4}
+.metric-val{font-size:20px;font-weight:500}
+.metric-sub{font-size:11px;color:#999;margin-top:2px}
+.sec-title{font-size:11px;font-weight:500;color:#666;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid #eee;margin-top:1.5rem}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:1rem}
+th{font-weight:500;font-size:11px;color:#666;text-align:left;padding:5px 8px;background:#f5f5f5;border:1px solid #e0e0e0}
+td{padding:6px 8px;border:1px solid #e0e0e0;vertical-align:middle}
+tr:nth-child(even) td{background:#fafafa}
+.badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:4px;font-weight:500;white-space:nowrap}
+.b-cd{background:#EEEDFE;color:#3C3489}
+.b-dj{background:#FAEEDA;color:#633806}
+.b-na{background:#f0f0f0;color:#555}
+.bar-wrap{position:relative;border-radius:3px;overflow:hidden;height:22px;background:#efefef}
+.bar-fill{position:absolute;top:0;left:0;height:100%;border-radius:3px}
+.bar-text{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:500;color:#fff}
+.hl{background:#FFF8E1;border-left:3px solid #F59E0B;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;margin-bottom:8px}
+.hl-red{background:#FEF2F2;border-left:3px solid #EF4444;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;margin-bottom:8px}
+.hl-green{background:#F0FDF4;border-left:3px solid #22C55E;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;margin-bottom:8px}
+.q-card{border:1px solid #e0e0e0;border-radius:8px;padding:12px 14px;margin-bottom:8px}
+.q-tag{font-size:10px;font-weight:500;background:#EEEDFE;color:#3C3489;padding:1px 7px;border-radius:3px;margin-right:6px}
+.q-text{font-size:13px;margin-top:6px;line-height:1.6}
+.q-sub{font-size:11px;color:#666;margin-top:4px;font-style:italic}
+.divider{height:1px;background:#eee;margin:1.5rem 0}
+.tl-head{display:grid;grid-template-columns:90px 68px 145px 70px 1fr 55px 60px;gap:4px;font-size:10px;font-weight:500;color:#666;padding:5px 8px;background:#f5f5f5;border-radius:4px 4px 0 0;border:1px solid #e0e0e0}
+.tl-row{display:grid;grid-template-columns:90px 68px 145px 70px 1fr 55px 60px;gap:4px;font-size:11px;padding:5px 8px;border-bottom:1px solid #e0e0e0;border-left:1px solid #e0e0e0;border-right:1px solid #e0e0e0;line-height:1.4}
+.tl-row:last-child{border-radius:0 0 4px 4px}
+.wk{background:#f9f9f9;font-weight:500;font-size:10px;color:#666;grid-column:1/-1;padding:4px 8px}
+.legend{display:flex;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:6px;font-size:12px;color:#555}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<h1>韋杭老師 — 使用數據分析報告</h1>
+<p class="sub">宜蘭縣 · 縣立凱旋國小 · 資料截止 2026/04/24</p>
+
+<div class="metrics">
+  <div class="metric"><div class="metric-label">使用時間跨度</div><div class="metric-val">27 週</div><div class="metric-sub">Week 38–64（2025/10–2026/04）</div></div>
+  <div class="metric"><div class="metric-label">施測主題總數</div><div class="metric-val">11 種</div><div class="metric-sub">全數為認知診斷，無後測</div></div>
+  <div class="metric"><div class="metric-label">不重複學生數</div><div class="metric-val">11 人</div><div class="metric-sub">DJLLZ 8人 ＋ 無班碼 9人（重疊）</div></div>
+  <div class="metric"><div class="metric-label">整體答對率</div><div class="metric-val">75.4%</div><div class="metric-sub">僅認知診斷（無後測）</div></div>
+  <div class="metric"><div class="metric-label">人均時長（認知診斷）</div><div class="metric-val">14.7 分</div><div class="metric-sub">中位數 11.8 分</div></div>
+</div>
+
+<div class="sec-title">班級代碼對照</div>
+<table>
+  <thead><tr>
+    <th style="width:10%">班級代碼</th><th style="width:30%">班級名稱</th>
+    <th style="width:8%">學生人數</th><th style="width:8%">任務包數</th>
+    <th style="width:8%">認知診斷</th><th style="width:8%">後測</th><th style="width:22%">使用期間</th>
+  </tr></thead>
+  <tbody>
+    <tr><td><span class="badge b-na">（無班碼）</span></td><td>（未綁班級）</td><td>9 人</td><td>5</td><td>5 次</td><td>0 次</td><td>2025/10–12（Week 38、48）</td></tr>
+    <tr><td><span class="badge b-dj">DJLLZ</span></td><td>凱旋高年級數扶-數學SOEZ</td><td>8 人</td><td>8</td><td>8 次</td><td>0 次</td><td>2026/04（Week 64）</td></tr>
+  </tbody>
+</table>
+
+<div class="sec-title">使用時間軸（每筆任務包展開）</div>
+<div class="tl-head"><span>日期</span><span>週別</span><span>班級</span><span>卷別</span><span>施測卷</span><span>學生數</span><span>平均時長</span></div>
+
+<div class="tl-row"><span class="wk">Week 38 · 2025/10/15</span></div>
+<div class="tl-row"><span>2025/10/15</span><span>Week 38</span><span><span class="badge b-na">（無班碼）</span></span><span><span class="badge b-cd">認知診斷</span></span><span>四上〔同分母分數的比較〕</span><span>8 人</span><span>17.0 分</span></div>
+<div class="tl-row"><span>2025/10/15</span><span>Week 38</span><span><span class="badge b-na">（無班碼）</span></span><span><span class="badge b-cd">認知診斷</span></span><span>四上〔同分母分數加減〕</span><span>9 人</span><span>27.7 分</span></div>
+
+<div class="tl-row"><span class="wk">Week 48 · 2025/12/24</span></div>
+<div class="tl-row"><span>2025/12/24</span><span>Week 48</span><span><span class="badge b-na">（無班碼）</span></span><span><span class="badge b-cd">認知診斷</span></span><span>五上〔異分母分數的大小比較〕</span><span>3 人</span><span>14.0 分</span></div>
+<div class="tl-row"><span>2025/12/24</span><span>Week 48</span><span><span class="badge b-na">（無班碼）</span></span><span><span class="badge b-cd">認知診斷</span></span><span>五上〔異分母分數的加減〕</span><span>3 人</span><span>26.6 分</span></div>
+<div class="tl-row"><span>2025/12/24</span><span>Week 48</span><span><span class="badge b-na">（無班碼）</span></span><span><span class="badge b-cd">認知診斷</span></span><span>五下〔整數、分數除以整數〕</span><span>3 人</span><span>27.1 分</span></div>
+
+<div class="tl-row"><span class="wk">Week 64 · 2026/04/17（一次指派 8 份）</span></div>
+<div class="tl-row"><span>2026/04/17</span><span>Week 64</span><span><span class="badge b-dj">DJLLZ</span> 數扶班</span><span><span class="badge b-cd">認知診斷</span></span><span>三上〔認識分數〕</span><span>8 人</span><span>5.1 分</span></div>
+<div class="tl-row"><span>2026/04/17</span><span>Week 64</span><span><span class="badge b-dj">DJLLZ</span> 數扶班</span><span><span class="badge b-cd">認知診斷</span></span><span>三下〔一位小數的大小比較與加減〕</span><span>8 人</span><span>12.3 分</span></div>
+<div class="tl-row"><span>2026/04/17</span><span>Week 64</span><span><span class="badge b-dj">DJLLZ</span> 數扶班</span><span><span class="badge b-cd">認知診斷</span></span><span>三下〔同分母分數的大小比較與加減〕</span><span>8 人</span><span>18.7 分</span></div>
+<div class="tl-row"><span>2026/04/17</span><span>Week 64</span><span><span class="badge b-dj">DJLLZ</span> 數扶班</span><span><span class="badge b-cd">認知診斷</span></span><span>四上〔同分母分數的比較〕</span><span>7 人</span><span>8.9 分</span></div>
+<div class="tl-row"><span>2026/04/17</span><span>Week 64</span><span><span class="badge b-dj">DJLLZ</span> 數扶班</span><span><span class="badge b-cd">認知診斷</span></span><span>四上〔同分母分數加減〕</span><span>7 人</span><span>11.4 分</span></div>
+<div class="tl-row"><span>2026/04/17</span><span>Week 64</span><span><span class="badge b-dj">DJLLZ</span> 數扶班</span><span><span class="badge b-cd">認知診斷</span></span><span>四上〔二位小數與大小比較〕</span><span>7 人</span><span>7.9 分</span></div>
+<div class="tl-row"><span>2026/04/17</span><span>Week 64</span><span><span class="badge b-dj">DJLLZ</span> 數扶班</span><span><span class="badge b-cd">認知診斷</span></span><span>四下〔二位小數的加減與整數倍〕</span><span>7 人</span><span>14.3 分</span></div>
+<div class="tl-row" style="border-radius:0 0 4px 4px"><span>2026/04/17</span><span>Week 64</span><span><span class="badge b-dj">DJLLZ</span> 數扶班</span><span><span class="badge b-cd">認知診斷</span></span><span>四下〔等值分數（含異分母分數比較與加減）〕</span><span>7 人</span><span>10.9 分</span></div>
+
+<div class="divider"></div>
+
+<div class="sec-title">各主題答對率（凱旋高年級數扶班 DJLLZ）</div>
+<div class="legend">
+  <div class="leg"><div class="leg-dot" style="background:#534AB7"></div>認知診斷</div>
+</div>
+
+<table style="table-layout:fixed">
+  <colgroup><col style="width:36%"><col style="width:8%"><col style="width:8%"><col style="width:48%"></colgroup>
+  <thead><tr>
+    <th>施測卷</th><th>卷別</th><th>作答次數</th><th>答對率</th>
+  </tr></thead>
+  <tbody id="rate-tbody"></tbody>
+</table>
+<script>
+(function(){
+  var rows=[
+    {name:'三上〔認識分數〕',              n:120, pct:91.7},
+    {name:'三下〔同分母分數的大小比較與加減〕', n:159, pct:88.1},
+    {name:'四上〔二位小數與大小比較〕',      n:105, pct:82.9},
+    {name:'四上〔同分母分數的比較〕',        n:140, pct:82.1},
+    {name:'三下〔一位小數的大小比較與加減〕',  n:120, pct:81.7},
+    {name:'四上〔同分母分數加減〕',          n:140, pct:71.4},
+    {name:'四下〔二位小數的加減與整數倍〕',   n:140, pct:73.6},
+    {name:'四下〔等值分數（含異分母分數比較與加減）〕', n:119, pct:61.3},
+  ];
+  var tbody=document.getElementById('rate-tbody');
+  var html='';
+  rows.forEach(function(r,i){
+    var bg=i%2===1?'#fafafa':'#fff';
+    var w=Math.max(r.pct,22);
+    html+='<tr>';
+    html+='<td style="border:1px solid #e0e0e0;padding:6px 10px;font-size:12px;background:'+bg+'">'+r.name+'</td>';
+    html+='<td style="border:1px solid #e0e0e0;padding:6px 10px;background:'+bg+'"><span style="display:inline-block;font-size:10px;padding:2px 7px;border-radius:4px;font-weight:500;background:#EEEDFE;color:#3C3489">認知診斷</span></td>';
+    html+='<td style="border:1px solid #e0e0e0;padding:6px 10px;text-align:center;color:#666;font-size:12px;background:'+bg+'">'+r.n+'</td>';
+    html+='<td style="padding:6px 10px;border:1px solid #e0e0e0;background:'+bg+';overflow:hidden">'
+      +'<div class="bar-wrap"><div class="bar-fill" style="width:'+w+'%;background:#534AB7"></div>'
+      +'<span class="bar-text">'+r.pct.toFixed(1)+'%</span></div></td>';
+    html+='</tr>';
+  });
+  tbody.innerHTML=html;
+})();
+</script>
+
+<div class="divider"></div>
+
+<div class="sec-title">關鍵使用習慣觀察</div>
+<div class="hl">⏰ <strong>指派集中在週三與週五下午 4 點</strong>——13 筆任務包全數在週三或週五下午 4 點指派，時段比另外兩位老師更集中。</div>
+<div class="hl-green">📦 <strong>Week 64 單日一次指派 8 份認知診斷</strong>——2026/04/17 在同一時間點（16:18）對數扶班一次指派三年級到四年級共 8 份不同主題的認知診斷，是三位老師中單次指派量最多的一次。</div>
+<div class="hl-red">🔍 <strong>全程僅使用認知診斷，無後測</strong>——11 份任務包 100% 為認知診斷，是三位老師中唯一完全未使用後測的老師。</div>
+<div class="hl">📅 <strong>使用分佈極度不均：三個時間點</strong>——27 週的跨度內僅有 Week 38（2025/10）、Week 48（2025/12）、Week 64（2026/04）三次指派，中間有 10 週和 16 週的長時間空白。</div>
+<div class="hl">✅ <strong>整體答對率 75.4%，為三位老師中最高</strong>——韋杭老師學生的認知診斷平均答對率 75.4%，明顯高於洪壹修（66.4%）和傅威翔（約 60% 以下）。</div>
+
+<div class="divider"></div>
+
+<div class="sec-title">對應訪談問題的建議切入點</div>
+<div class="q-card">
+  <span class="q-tag">Part 1</span>老師基本資料
+  <div class="q-text">有兩種班型：數扶班（DJLLZ）與無班碼的前期施測群組，可確認：<em>目前帶的是哪些班型？宜蘭凱旋六仁（RVGDW）這個班是否也有使用？前期沒有班碼的施測是哪個班的學生？</em></div>
+  <div class="q-sub">觀察：RVGDW（宜蘭凱旋六仁）有登記但無任何作答紀錄，無班碼的 9 人中有許多與 DJLLZ 學生重疊</div>
+</div>
+<div class="q-card">
+  <span class="q-tag">Part 2</span>Week 64 一次指派 8 份的策略
+  <div class="q-text">2026/04/17 單日同時指派三到四年級共 8 份認知診斷，可詢問：<em>您在同一天一次指派這麼多份卷，是希望學生當天就全部做完嗎？學生實際上如何安排完成的？</em></div>
+  <div class="q-sub">數據：8 份卷的平均時長從 5.1 到 18.7 分不等，學生陸續完成，部分跨日完成</div>
+</div>
+<div class="q-card">
+  <span class="q-tag">Part 2</span>認知診斷答對率偏高的原因
+  <div class="q-text">整體答對率 75.4% 是三位老師中最高，可詢問：<em>您在施測前有對學生做任何準備或說明嗎？這個結果是否符合您對學生程度的判斷？</em></div>
+  <div class="q-sub">值得注意：四下〔等值分數〕答對率僅 61.3%，是唯一明顯偏低的主題</div>
+</div>
+<div class="q-card">
+  <span class="q-tag">Part 2</span>使用時間點非常分散
+  <div class="q-text">三次施測分別在 2025/10、2025/12 和 2026/04，中間間隔長達 10 到 16 週，可詢問：<em>認知診斷的使用頻率是否符合您的預期？中間停用的這段時間，有遇到什麼阻礙，或者還有其他工具在使用？</em></div>
+  <div class="q-sub">對比：傅威翔老師在 12 週內密集使用 24 份；韋杭老師 27 週只有 13 份且集中在三個時間點</div>
+</div>
+<div class="q-card">
+  <span class="q-tag">Part 4</span>完全沒有使用後測
+  <div class="q-text">三位老師中唯一未使用後測，可詢問：<em>您目前的使用方式以診斷為主，是否有考慮後續加入後測？對您而言，認知診斷和後測在功能上的差異是什麼？</em></div>
+  <div class="q-sub">對比：洪壹修 46% 為後測；傅威翔 8% 為後測；韋杭老師 0%</div>
+</div>
+
+</body>
+</html>
